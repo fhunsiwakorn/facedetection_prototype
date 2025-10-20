@@ -7,7 +7,7 @@ import cv2
 import os
 import io
 from deepface import DeepFace
-
+import uvicorn
 # ค่าพื้นฐาน ปรับได้ตามการวิเคราะห์ ROC/EER ของคุณ
 MODEL = "ArcFace"
 DETECTOR = "retinaface"
@@ -153,3 +153,6 @@ async def verify(
         distance=dist,
         threshold=THRESH
     )
+
+if __name__ == '__main__':
+    uvicorn.run(app, host="0.0.0.0", port=8000)
